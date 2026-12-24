@@ -135,6 +135,75 @@ footer{background:var(--graphite);color:#C9CDD2;font-size:15px}
 footer .wrap{padding-top:24px;padding-bottom:24px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 footer a{color:var(--orange)}
 footer a:hover{color:var(--orange-hover)}
+
+/* interactive checklist */
+.ck{background:var(--card);border-radius:var(--radius);box-shadow:0 1px 2px rgba(20,23,26,.06)}
+.ck-summary{background:var(--graphite);color:#fff;padding:20px 24px;position:sticky;top:0;z-index:2;border-radius:var(--radius) var(--radius) 0 0}
+.ck-sum-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+.ck-count{font-size:16px;color:#C9CDD2}
+.ck-count b{color:#fff;font-size:22px;font-weight:700;margin-right:4px}
+.ck-verdict{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:600;background:var(--graphite3);color:#E6E8EB}
+.ck-verdict::before{content:"";width:8px;height:8px;border-radius:50%;background:#8A8D91}
+.ck-verdict[data-state="ready"]{background:#17352A;color:#BFEBD2}
+.ck-verdict[data-state="ready"]::before{background:#2F9A63}
+.ck-verdict[data-state="fail"]{background:#472320;color:#FFD3CD}
+.ck-verdict[data-state="fail"]::before{background:#FF6B5B}
+.ck-verdict[data-state="todo"]::before{background:var(--orange)}
+.ck-bar{margin-top:14px;height:8px;border-radius:999px;background:var(--graphite3);overflow:hidden}
+.ck-bar i{display:block;height:100%;width:0;background:var(--orange);border-radius:999px;transition:width .3s}
+.ck-bar i.full{background:#2F9A63}
+.ck-block{padding:22px 24px;border-top:1px solid var(--line2)}
+.ck-summary + .ck-block{border-top:0}
+.ck-h{margin:0 0 14px;display:flex;align-items:center;gap:10px;font-size:18px}
+.ck-h span{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:var(--ground);font-size:14px;color:var(--ink2)}
+.ck-hint{margin:-6px 0 14px;font-size:15px;color:var(--ink2)}
+.ck-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+@media(max-width:700px){.ck-fields{grid-template-columns:1fr}}
+.ck-field{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:var(--ink2)}
+.ck input[type=text],.ck input[type=date],.ck textarea{font-family:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid #C9C7C0;border-radius:10px;padding:10px 12px;min-height:44px;width:100%;font-weight:400}
+.ck textarea{resize:vertical;min-height:64px;line-height:1.45}
+.ck input:focus-visible,.ck textarea:focus-visible{outline:3px solid var(--orange);outline-offset:1px;border-color:var(--graphite)}
+.ck ::placeholder{color:var(--muted);opacity:1}
+.ck-items{display:flex;flex-direction:column;gap:12px}
+.ck-item{border:1.5px solid var(--line);border-left-width:5px;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;transition:border-color .2s}
+.ck-item[data-state="done"]{border-color:#B9DEC9;border-left-color:#1E7A4C}
+.ck-item[data-state="fail"]{border-color:#E3B9B5;border-left-color:#8E2019}
+.ck-item[data-state="nodoc"]{border-left-color:var(--orange)}
+.ck-item-head{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start}
+.ck-num{width:36px;height:36px;border-radius:10px;background:var(--orange-tint);color:var(--orange-text);font-weight:700;display:flex;align-items:center;justify-content:center}
+.ck-item[data-state="done"] .ck-num{background:#E3F2EA;color:#165C39}
+.ck-item[data-state="fail"] .ck-num{background:#FBE6E4;color:#8E2019}
+.ck-item-head b{display:block;font-size:17px;line-height:1.3}
+.ck-item-head span{font-size:15px;color:var(--ink2)}
+.ck-seg{display:inline-flex;flex-wrap:wrap;gap:6px;border:0;margin:0;padding:0}
+.ck-seg legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ck-seg label{position:relative}
+.ck-seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.ck-seg span{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);font-size:15px;font-weight:600;color:var(--ink2);cursor:pointer;background:var(--card)}
+.ck-seg input:focus-visible + span{outline:3px solid var(--orange);outline-offset:2px}
+.ck-seg input:checked + span{border-color:var(--graphite);background:var(--graphite);color:#fff}
+.ck-seg input[value="done"]:checked + span{background:#1E7A4C;border-color:#1E7A4C}
+.ck-seg input[value="fail"]:checked + span{background:#8E2019;border-color:#8E2019}
+.ck-doc{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:var(--ink2)}
+.ck-need{margin:0;font-size:14px;font-weight:600;color:var(--orange-text)}
+.ck-extra{display:flex;flex-direction:column;gap:8px}
+.ck-check{display:flex;align-items:flex-start;gap:12px;min-height:44px;padding:10px 12px;border-radius:10px;cursor:pointer}
+.ck-check:hover{background:var(--ground)}
+.ck-check input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:#1E7A4C;cursor:pointer}
+.ck-actions{padding:20px 24px;border-top:1px solid var(--line2);display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.ck-actions .btn{width:auto}
+.ck-blank{font-weight:600;padding:10px 4px}
+.ck-privacy{margin:0;padding:14px 24px 20px;display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted)}
+.ck-privacy svg{flex:none;margin-top:2px}
+@media(max-width:700px){
+.ck-summary{position:static;padding:16px 18px}
+.ck-block,.ck-actions{padding-left:18px;padding-right:18px}
+.ck-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+.ck-seg span{justify-content:center;text-align:center;padding:4px 6px;font-size:14px;line-height:1.2;min-height:44px}
+.ck textarea{min-height:84px}
+.ck-actions .btn{width:100%}
+.ck-verdict{border-radius:12px;padding:6px 12px}
+}
 </style>
 </head>
 <body>
@@ -220,18 +289,48 @@ footer a:hover{color:var(--orange-hover)}
 
   <section aria-labelledby="h-launch">
     <div class="step"><span class="n">4</span><h2 id="h-launch">Перед запуском із реальними даними</h2></div>
-    <p class="sub">Розробка йде на вигаданих даних. Перш ніж підключати програму до реальних, перевірте себе за чеклістом: усі чотири пункти мають бути виконані з доказом.</p>
-    <ol class="checks">
-      <li><div><b>Агент не має доступу до робочих даних</b><span>Працював лише з тестовою базою й тестовими ключами.</span></div></li>
-      <li><div><b>Доступ програми обмежено</b><span>Окремий обліковий запис БД з мінімальними правами, база недоступна з інтернету.</span></div></li>
-      <li><div><b>Розмежування перевірено на двох ролях</b><span>Користувач підрозділу А не відкриває й не експортує записи підрозділу Б.</span></div></li>
-      <li><div><b>Резервну копію відновлено</b><span>Тестове відновлення пройшло успішно, дату записано.</span></div></li>
-    </ol>
-    <div class="launch-foot">
-      <a class="btn" href="checklist.md" download="checklist.md">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
-        <span class="bt">Завантажити чекліст<small>checklist.md</small></span>
-      </a>
+    <p class="sub">Розробка йде на вигаданих даних. Перш ніж підключати програму до реальних, пройдіть чекліст тут. Заповнюєте ви, а не ШІ: оцінюючи власну роботу, ШІ може помилятися.</p>
+
+    <div class="ck">
+      <div class="ck-summary">
+        <div class="ck-sum-top">
+          <div class="ck-count"><b id="ck-count">0 з 4</b> підтверджень виконано</div>
+          <div class="ck-verdict" id="ck-verdict" data-state="todo">Ще не можна підключати реальні дані</div>
+        </div>
+        <div class="ck-bar" aria-hidden="true"><i id="ck-bar"></i></div>
+      </div>
+
+      <div class="ck-block">
+        <h3 class="ck-h"><span>А</span>Про програму</h3>
+        <div class="ck-fields" id="ck-fields"></div>
+      </div>
+
+      <div class="ck-block">
+        <h3 class="ck-h"><span>Б</span>Чотири підтвердження</h3>
+        <p class="ck-hint">Пункт зараховується, лише коли стоїть «Виконано» і заповнено доказ.</p>
+        <div class="ck-items" id="ck-items"></div>
+      </div>
+
+      <div class="ck-block">
+        <h3 class="ck-h"><span>В</span>Додаткові перевірки</h3>
+        <div class="ck-extra" id="ck-extra"></div>
+      </div>
+
+      <div class="ck-actions">
+        <button type="button" class="btn primary" id="ck-export">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+          <span class="bt">Завантажити заповнений чекліст<small>Файл .md для звіту чи репозиторію</small></span>
+        </button>
+        <button type="button" class="btn" id="ck-clear">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>
+          <span class="bt">Очистити<small>Почати чекліст заново</small></span>
+        </button>
+        <a class="ck-blank" href="checklist.md" download="checklist.md">Порожній чекліст файлом</a>
+      </div>
+      <p class="ck-privacy">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        Усе, що ви вводите, зберігається лише в цьому браузері й нікуди не надсилається. Не вписуйте як доказ паролі, ключі чи реальні записи.
+      </p>
     </div>
   </section>
 
@@ -386,6 +485,125 @@ function toast(msg){
   el.textContent = msg; el.classList.add('show');
   clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
 }
+
+// ---- interactive checklist ----
+const CK_KEY = 'dsst-ai-checklist-v1';
+const CK_FIELDS = [
+  ['name', 'Назва програми', 'text', 'Наприклад, облік майна підрозділу'],
+  ['owner', 'Власник (хто відповідає)', 'text', 'Посада, ПІБ'],
+  ['data', 'Які дані обробляє', 'text', 'Службові, персональні, відкриті'],
+  ['where', 'Де працює', 'text', 'Сервер, ПК, хмара'],
+  ['env', 'Середовище', 'text', 'Тестове чи робоче'],
+  ['date', 'Дата перевірки', 'date', '']
+];
+const CK_ITEMS = [
+  ['Агент розробки не має доступу до робочих даних', 'Агент працював лише з тестовою БД і тестовими ключами; доступні йому папки, мережа й конектори обмежені.', 'Наприклад: назва тестової бази й де лежать тестові ключі'],
+  ['Доступ програми обмежено', 'Окремий обліковий запис БД з мінімальними правами; робочий секрет видано програмі, а не розробнику; база недоступна з інтернету.', 'Наприклад: список прав облікового запису програми (без паролів)'],
+  ['Розмежування доступу перевірено на двох ролях', 'Користувач підрозділу А отримує відмову при відкритті й експорті запису підрозділу Б.', 'Наприклад: дата тесту й результат — відмова на запис підрозділу Б'],
+  ['Резервну копію відновлено', 'Тестове відновлення пройшло успішно.', 'Наприклад: дата й куди відновлювали, дані збігаються']
+];
+const CK_STATUS = [['todo', 'Не перевірено'], ['done', 'Виконано'], ['fail', 'Не виконано']];
+const CK_EXTRA = [
+  'Мережеве з\'єднання з БД через TLS із перевіркою сертифіката',
+  'Секрети поза кодом; у репозиторії ввімкнено перевірку секретів (gitleaks або push protection)',
+  'Паролі зберігаються лише як хеші',
+  'Журнал дій увімкнено',
+  'Режим налагодження (debug) вимкнено'
+];
+
+let ck = { f: {}, s: CK_ITEMS.map(() => 'todo'), d: CK_ITEMS.map(() => ''), x: CK_EXTRA.map(() => false) };
+try { const saved = JSON.parse(localStorage.getItem(CK_KEY)); if (saved && saved.s) ck = Object.assign(ck, saved); } catch (e) {}
+function ckSave(){ try { localStorage.setItem(CK_KEY, JSON.stringify(ck)); } catch (e) {} }
+const esc = v => String(v).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function ckRender(){
+  document.getElementById('ck-fields').innerHTML = CK_FIELDS.map(([k, label, type, ph]) =>
+    `<label class="ck-field">${label}<input type="${type}" data-f="${k}" value="${esc(ck.f[k] || '')}" placeholder="${ph}"></label>`).join('');
+  document.getElementById('ck-items').innerHTML = CK_ITEMS.map(([title, how, ph], i) => `
+    <div class="ck-item" id="ck-item-${i}">
+      <div class="ck-item-head"><span class="ck-num">${i + 1}</span><div><b>${title}</b><span>${how}</span></div></div>
+      <fieldset class="ck-seg"><legend>Статус пункту ${i + 1}</legend>
+        ${CK_STATUS.map(([v, l]) => `<label><input type="radio" name="ck-s-${i}" value="${v}" data-i="${i}" ${ck.s[i] === v ? 'checked' : ''}><span>${l}</span></label>`).join('')}
+      </fieldset>
+      <label class="ck-doc">Доказ<textarea rows="2" data-d="${i}" placeholder="${ph}">${esc(ck.d[i] || '')}</textarea></label>
+      <p class="ck-need" id="ck-need-${i}" hidden>Додайте доказ, щоб пункт зарахувався.</p>
+    </div>`).join('');
+  document.getElementById('ck-extra').innerHTML = CK_EXTRA.map((t, i) =>
+    `<label class="ck-check"><input type="checkbox" data-x="${i}" ${ck.x[i] ? 'checked' : ''}><span>${t}</span></label>`).join('');
+  ckUpdate();
+}
+
+function ckUpdate(){
+  let done = 0, fail = 0;
+  CK_ITEMS.forEach((_, i) => {
+    const hasDoc = (ck.d[i] || '').trim().length > 0;
+    let state = ck.s[i];
+    if (state === 'done' && !hasDoc) state = 'nodoc';
+    if (state === 'done') done++;
+    if (state === 'fail') fail++;
+    document.getElementById('ck-item-' + i).dataset.state = state;
+    document.getElementById('ck-need-' + i).hidden = state !== 'nodoc';
+  });
+  document.getElementById('ck-count').textContent = done + ' з ' + CK_ITEMS.length;
+  const bar = document.getElementById('ck-bar');
+  bar.style.width = (done / CK_ITEMS.length * 100) + '%';
+  bar.classList.toggle('full', done === CK_ITEMS.length);
+  const v = document.getElementById('ck-verdict');
+  if (fail) { v.dataset.state = 'fail'; v.textContent = 'Є невиконані пункти: виправте їх перед запуском'; }
+  else if (done === CK_ITEMS.length) { v.dataset.state = 'ready'; v.textContent = 'Можна підключати реальні дані'; }
+  else { v.dataset.state = 'todo'; v.textContent = 'Ще не можна підключати реальні дані'; }
+}
+
+function ckMarkdown(){
+  const cell = v => String(v || '').replace(/\|/g, '\\|').replace(/\s*\n\s*/g, ' ').trim();
+  const label = Object.fromEntries(CK_STATUS);
+  let md = '# Чекліст допуску до реальних даних\n\n';
+  md += '| Поле | Значення |\n| --- | --- |\n';
+  CK_FIELDS.forEach(([k, l]) => { md += `| ${l} | ${cell(ck.f[k])} |\n`; });
+  md += '\n## Чотири підтвердження\n\n| Підтвердження | Статус | Доказ |\n| --- | --- | --- |\n';
+  CK_ITEMS.forEach(([t], i) => {
+    const st = ck.s[i] === 'done' && !(ck.d[i] || '').trim() ? 'Виконано, але без доказу: не зараховано' : label[ck.s[i]];
+    md += `| ${i + 1}. ${t} | ${st} | ${cell(ck.d[i])} |\n`;
+  });
+  md += '\n## Додаткові перевірки\n\n';
+  CK_EXTRA.forEach((t, i) => { md += `- [${ck.x[i] ? 'x' : ' '}] ${t}\n`; });
+  md += '\nПідсумок: ' + document.getElementById('ck-verdict').textContent + '.\n';
+  return md;
+}
+
+document.getElementById('ck-fields').addEventListener('input', e => { const k = e.target.dataset.f; if (k) { ck.f[k] = e.target.value; ckSave(); } });
+document.getElementById('ck-items').addEventListener('input', e => {
+  if (e.target.dataset.d !== undefined) { ck.d[+e.target.dataset.d] = e.target.value; }
+  else if (e.target.dataset.i !== undefined) { ck.s[+e.target.dataset.i] = e.target.value; }
+  else return;
+  ckSave(); ckUpdate();
+});
+document.getElementById('ck-items').addEventListener('change', e => {
+  if (e.target.dataset.i !== undefined) { ck.s[+e.target.dataset.i] = e.target.value; ckSave(); ckUpdate(); }
+});
+document.getElementById('ck-extra').addEventListener('change', e => { const i = e.target.dataset.x; if (i !== undefined) { ck.x[+i] = e.target.checked; ckSave(); } });
+document.getElementById('ck-export').addEventListener('click', () => {
+  const blob = new Blob([ckMarkdown()], { type: 'text/markdown;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'checklist-' + (ck.f.date || new Date().toISOString().slice(0, 10)) + '.md';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  toast('Чекліст завантажено.');
+});
+let ckClearArmed = null;
+document.getElementById('ck-clear').addEventListener('click', e => {
+  const btn = e.currentTarget, label = btn.querySelector('.bt');
+  if (!ckClearArmed) {
+    label.firstChild.textContent = 'Точно очистити?';
+    ckClearArmed = setTimeout(() => { label.firstChild.textContent = 'Очистити'; ckClearArmed = null; }, 3000);
+    return;
+  }
+  clearTimeout(ckClearArmed); ckClearArmed = null; label.firstChild.textContent = 'Очистити';
+  ck = { f: {}, s: CK_ITEMS.map(() => 'todo'), d: CK_ITEMS.map(() => ''), x: CK_EXTRA.map(() => false) };
+  ckSave(); ckRender(); toast('Чекліст очищено.');
+});
+ckRender();
 
 renderTools();
 const fromHash = location.hash.slice(1);
