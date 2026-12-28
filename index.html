@@ -754,11 +754,17 @@ function fillInstr(){
     tocSpy();
   }
 }
+let tocPinned = null;
+const headTop = (h, md) => h.getBoundingClientRect().top - md.getBoundingClientRect().top;
 function tocSpy(){
   const md = $('#md-body'); if (!md) return;
   const heads = $$('h3[id]', md);
-  let cur = heads[0] && heads[0].id;
-  for (const h of heads) if (h.offsetTop - md.scrollTop <= 60) cur = h.id;
+  if (!heads.length) return;
+  const visible = heads.filter(h => { const y = headTop(h, md); return y >= 0 && y < md.clientHeight; });
+  let cur = heads[0].id;
+  if (tocPinned && visible.some(h => h.id === tocPinned)) cur = tocPinned;
+  else if (md.scrollTop + md.clientHeight >= md.scrollHeight - 2 && visible.length) cur = visible[visible.length - 1].id;
+  else for (const h of heads) if (headTop(h, md) <= Math.min(120, md.clientHeight * 0.3)) cur = h.id;
   $$('#toc-list a').forEach(a => a.setAttribute('aria-current', a.dataset.toc === cur ? 'true' : 'false'));
 }
 
@@ -1116,7 +1122,7 @@ view.addEventListener('click', e => {
   const step = t.closest('[data-step]'); if (step) { goStep(+step.dataset.step); return; }
   const go = t.closest('[data-go]'); if (go) { goStep(ckStep + +go.dataset.go); return; }
   const toc = t.closest('[data-toc]');
-  if (toc) { e.preventDefault(); const h = document.getElementById(toc.dataset.toc), md = $('#md-body'); if (h && md) md.scrollTo({ top: h.offsetTop - 12, behavior: reduceMotion.matches ? 'auto' : 'smooth' }); return; }
+  if (toc) { e.preventDefault(); const h = document.getElementById(toc.dataset.toc), md = $('#md-body'); if (h && md) { tocPinned = h.id; md.scrollTo({ top: md.scrollTop + headTop(h, md) - 12, behavior: reduceMotion.matches ? 'auto' : 'smooth' }); tocSpy(); } return; }
   const clr = t.closest('#ck-clear');
   if (clr) {
     const label = clr.querySelector('.bt');
@@ -1142,6 +1148,7 @@ view.addEventListener('change', e => {
   ckSave(); ckRefresh();
 });
 view.addEventListener('scroll', e => { if (e.target.id === 'md-body') tocSpy(); }, true);
+['wheel', 'touchstart', 'keydown'].forEach(ev => view.addEventListener(ev, e => { if (e.target.closest && e.target.closest('#md-body')) tocPinned = null; }, { passive: true }));
 document.addEventListener('keydown', e => {
   if (current.view !== 'check' || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   if (e.target.closest('input, textarea, select, [contenteditable]')) return;
