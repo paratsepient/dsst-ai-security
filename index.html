@@ -277,6 +277,57 @@ ol.how li::before{content:counter(s);width:30px;height:30px;border-radius:50%;ba
 .note.compact{padding:10px 16px;font-size:15px}
 .cards2.tighter .rule-list li{min-height:28px;padding:2px 10px;font-size:14px}
 .cards2.tighter .card{gap:6px;padding-top:12px;padding-bottom:12px}
+.note a{color:var(--orange);font-weight:600;white-space:nowrap}
+.note a:hover{color:var(--orange-hover)}
+.row2.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pill-link{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 16px 6px 12px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);color:var(--ink);font-size:14px;font-weight:600;text-decoration:none;transition:border-color .2s,transform .2s var(--ease),box-shadow .2s}
+.pill-link svg{color:var(--orange-text);transition:transform .35s var(--spring)}
+.pill-link:hover{border-color:var(--orange);color:var(--ink);transform:translateY(-1px);box-shadow:0 8px 18px -12px rgba(184,78,0,.6)}
+.pill-link:hover svg{transform:rotate(-12deg)}
+
+/* ---------- leak ---------- */
+.leak{grid-template-rows:auto 1fr auto}
+.leak-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:var(--gap)}
+.leak-steps{display:flex;flex-direction:column}
+.leak-steps ol.how{flex:1;gap:clamp(6px,1.1vh,12px)}
+.leak-steps ol.how li{flex:1 1 auto;max-height:112px;align-items:center;padding:8px 14px 8px 10px;border-radius:12px;background:var(--ground);line-height:1.45}
+.leak-steps ol.how li b{color:var(--ink)}
+.leak-steps.small ol.how{gap:5px}
+.leak-steps.small ol.how li{font-size:14px;padding:5px 12px 5px 8px}
+.leak-where{display:flex;flex-direction:column;min-width:0}
+.lk-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:clamp(10px,1.6vh,16px)}
+.lk-tab{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:50px;padding:6px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font:inherit;font-size:14px;font-weight:600;line-height:1.25;color:var(--ink);text-align:left;cursor:pointer;animation:rise .5s var(--ease) backwards;animation-delay:calc(200ms + var(--i,0) * 35ms);transition:border-color .2s,background .25s,color .25s,box-shadow .25s,transform .15s}
+.lk-tab small{font-size:12px;font-weight:500;color:var(--muted);transition:color .25s}
+.lk-tab:hover{border-color:#A9A79F}
+.lk-tab:active{transform:scale(.97)}
+.lk-tab[aria-selected="true"]{background:var(--graphite);border-color:var(--graphite);color:#fff;box-shadow:inset 0 -3px 0 var(--orange)}
+.lk-tab[aria-selected="true"] small{color:#C9CDD2}
+.lk-tabs.compact .lk-tab{min-height:40px;padding:4px 10px}
+.lk-panels{flex:1;display:grid;min-height:0}
+.lk-panel{grid-area:1/1;display:flex;flex-direction:column;gap:clamp(8px,1.3vh,12px);min-height:0}
+.lk-panel:not(.on){visibility:hidden}
+.lk-panels.tight .lk-block{padding:8px 12px;gap:10px;grid-template-columns:32px minmax(0,1fr)}
+.lk-panels.tight .lk-ic{width:32px;height:32px;border-radius:9px}
+.lk-panels.tight .lk-block h3{font-size:15px;margin-bottom:2px}
+.lk-panels.tight .lk-line + .lk-line{margin-top:3px}
+.lk-panel.swap-fwd{animation:swap-r .42s var(--ease)}
+.lk-panel.swap-back{animation:swap-l .42s var(--ease)}
+.lk-block{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:12px 14px;border-radius:14px;background:var(--ground)}
+.lk-ic{width:40px;height:40px;border-radius:11px;background:var(--graphite);color:var(--orange);display:flex;align-items:center;justify-content:center}
+.lk-block h3{margin:0 0 4px;font-size:16px;line-height:1.3}
+.lk-line{margin:0;font-size:14.5px;color:var(--ink2);line-height:1.6}
+.lk-line + .lk-line{margin-top:6px}
+.crumbs{display:inline-flex;flex-wrap:wrap;align-items:center;gap:3px 5px;vertical-align:middle}
+.crumb{display:inline-block;padding:0 7px;border-radius:7px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink);line-height:1.6}
+.crumbs i{font-style:normal;font-weight:700;color:var(--orange-text)}
+.lk-cmd{display:inline-block;font-size:13.5px;background:var(--graphite);color:#F0F1F3;border-radius:8px;padding:2px 10px;line-height:1.6}
+.lk-links{margin:auto 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-size:14px;color:var(--muted)}
+.lk-links a{display:inline-flex;align-items:center;gap:4px;font-weight:600}
+.lk-notes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 22px;background:var(--graphite);color:#C9CDD2;border-radius:var(--radius);padding:14px 20px;font-size:14px;line-height:1.45}
+.lk-notes b{display:block;color:#fff;margin-bottom:2px}
+.lk-notes code{background:var(--graphite3);color:#fff}
+.lk-notes.compact{padding:10px 18px}
+.lk-notes.compact span{display:none}
 
 /* ---------- checklist ---------- */
 .check{grid-template-rows:auto minmax(0,1fr)}
@@ -421,13 +472,17 @@ ol.how li::before{content:counter(s);width:30px;height:30px;border-radius:50%;ba
 .md-body ul{margin:6px 0;padding-left:20px;display:flex;flex-direction:column;gap:5px}
 .md-body li{color:var(--ink);line-height:1.5}
 .md-body li::marker{color:var(--orange)}
+.md-body dl.gloss{margin:10px 0 0;display:grid;grid-template-columns:minmax(150px,max-content) minmax(0,1fr);border-top:1px solid var(--line2)}
+.md-body .gloss dt,.md-body .gloss dd{margin:0;padding:9px 16px 9px 0;border-bottom:1px solid var(--line2);line-height:1.45}
+.md-body .gloss dt{font-weight:600;color:var(--ink)}
+.md-body .gloss dd{color:var(--ink2);padding-right:0}
 
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px) scale(.96);opacity:0;background:var(--graphite);color:#fff;padding:12px 18px;border-radius:12px;font-weight:500;transition:opacity .25s,transform .45s var(--spring);pointer-events:none;z-index:20;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;align-items:center;gap:10px}
 .toast::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange)}
 .toast.show{opacity:1;transform:translateX(-50%)}
 
 /* ---------- short windows: denser sidebar ---------- */
-@media (min-width:821px) and (max-height:740px){
+@media (min-width:821px) and (max-height:790px){
   .side{gap:8px;padding-top:8px}
   .nav-btn{min-height:34px;padding:4px 12px}
   .nav-sub{padding:4px 12px 2px}
@@ -442,6 +497,8 @@ ol.how li::before{content:counter(s);width:30px;height:30px;border-radius:50%;ba
   .ck-howto{grid-template-columns:1fr}
   .ck-howto div:nth-child(n+2){display:none}
   .ck-item{grid-template-columns:1fr}
+  .lk-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .lk-notes{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
 /* ---------- phones and small windows: normal page flow ---------- */
@@ -464,7 +521,12 @@ ol.how li::before{content:counter(s);width:30px;height:30px;border-radius:50%;ba
   .pg,.pg.fixed{display:flex;flex-direction:column;flex:none}
   .home-hero{grid-template-columns:1fr;padding:22px}
   .home-mark{display:none}
-  .tiles,.row2,.cards2,.allowed,.ck-fields,.ck-fields.cols3,.ck-extra,.ck-howto,.tool-body,.ck-layout,.text-layout,.actions.two,.ck-item{grid-template-columns:1fr}
+  .tiles,.row2,.row2.three,.cards2,.allowed,.ck-fields,.ck-fields.cols3,.ck-extra,.ck-howto,.tool-body,.ck-layout,.text-layout,.actions.two,.ck-item,.leak-body,.lk-notes{grid-template-columns:1fr}
+  .lk-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lk-panel:not(.on){display:none}
+  .leak-steps ol.how li{max-height:none}
+  .md-body dl.gloss{grid-template-columns:1fr}
+  .md-body .gloss dt{border-bottom:0;padding-bottom:0}
   .tiles{grid-template-rows:none}
   .tool-body,.ck-layout,.text-layout,.ck-item{display:flex;flex-direction:column}
   .enforce-grid{grid-template-columns:1fr;grid-auto-rows:auto}
@@ -537,7 +599,9 @@ const ICON = {
   tick: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>',
   cross: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
   pen: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
-  flag: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h11l-2 4 2 4H5"/></svg>'
+  flag: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h11l-2 4 2 4H5"/></svg>',
+  eraser: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 21-4.3-4.3a1.9 1.9 0 0 1 0-2.7l9.6-9.6a1.9 1.9 0 0 1 2.7 0l5.6 5.6a1.9 1.9 0 0 1 0 2.7L13 21"/><path d="M22 21H7M5 11l9 9"/></svg>',
+  ext: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>'
 };
 
 const CHAT_FILE = 'pravyla-bezpeky-shi.md';
@@ -569,25 +633,25 @@ const TOOLS = [
     tip:CHAT_TIP, actions:['copy','chatfile'] },
   { id:'codex', group:'agent', name:'Codex', cond:'Платний ChatGPT, без навчання',
     condFull:'Платний тариф ChatGPT із вимкненим навчанням: Settings → Data controls → Improve the model for everyone (діє і на Codex). У налаштуваннях Codex вимкніть також Include environments.',
-    hint:'Покладіть AGENTS.md у корінь репозиторію.',
-    steps:['Завантажте <code>AGENTS.md</code> і покладіть його в корінь репозиторію.',
-      'Якщо <code>AGENTS.md</code> уже є, не замінюйте його, а додайте правила на початок файлу.',
-      'Закомітьте файл, щоб правила діяли в усіх, хто працює з репозиторієм.',
+    hint:'Покладіть AGENTS.md у головну папку проєкту.',
+    steps:['Завантажте <code>AGENTS.md</code> і покладіть його в головну папку проєкту.',
+      'Якщо <code>AGENTS.md</code> там уже є, не замінюйте його, а додайте правила на початок файлу.',
+      'Збережіть файл у репозиторії (зробіть коміт), щоб правила діяли для всіх, хто працює з проєктом.',
       AGENT_CHECK],
     tip:EXISTING, actions:['agents'] },
   { id:'claudecode', group:'agent', name:'Claude Code', cond:'Платний Claude, без навчання',
     condFull:'Платний тариф Claude із вимкненим навчанням: Settings → Privacy → Help improve Claude (діє і на Claude Code).',
-    hint:'Покладіть AGENTS.md і CLAUDE.md у корінь репозиторію.',
-    steps:['Завантажте <code>AGENTS.md</code> і <code>CLAUDE.md</code> та покладіть обидва в корінь репозиторію.',
-      'Перший рядок <code>CLAUDE.md</code>, <code>@AGENTS.md</code>, підключає правила. Якщо <code>CLAUDE.md</code> уже є, не замінюйте його, а додайте цей рядок на початок.',
-      'На завантаження впливають також <code>CLAUDE.local.md</code> і <code>CLAUDE.md</code> у батьківських папках. У новій сесії виконайте <code>/memory</code> і переконайтеся, що правила підхопилися.',
+    hint:'Покладіть AGENTS.md і CLAUDE.md у головну папку проєкту.',
+    steps:['Завантажте <code>AGENTS.md</code> і <code>CLAUDE.md</code> та покладіть обидва в головну папку проєкту.',
+      'Рядок <code>@AGENTS.md</code> у <code>CLAUDE.md</code> підключає правила. Якщо <code>CLAUDE.md</code> там уже є, не замінюйте його, а додайте цей рядок на початок.',
+      'У новій сесії введіть <code>/memory</code> і перевірте, що правила є в списку.',
       AGENT_CHECK],
     tip:EXISTING, actions:['agents','claudemd'] },
   { id:'antigravity', group:'agent', name:'Antigravity', cond:'Платний тариф, без навчання',
     condFull:'Платний тариф Google AI Pro, Ultra або Gemini Enterprise. Вимкніть Settings → Account → General → Enable Telemetry: від цього перемикача залежить, чи йдуть ваші дані на навчання.',
-    hint:'Покладіть AGENTS.md у корінь робочої папки.',
-    steps:['Завантажте <code>AGENTS.md</code> і покладіть його в корінь робочої папки чи репозиторію.',
-      'Якщо <code>AGENTS.md</code> уже є, не замінюйте його, а додайте правила на початок файлу.',
+    hint:'Покладіть AGENTS.md у головну папку проєкту.',
+    steps:['Завантажте <code>AGENTS.md</code> і покладіть його в головну папку проєкту.',
+      'Якщо <code>AGENTS.md</code> там уже є, не замінюйте його, а додайте правила на початок файлу.',
       AGENT_CHECK],
     tip:EXISTING, actions:['agents'] }
 ];
@@ -600,15 +664,93 @@ const ACTIONS = {
 };
 
 const ENFORCE = [
-  ['Секрети поза кодом', '.env або сховище секретів'],
-  ['Окремий користувач БД', 'лише потрібні права'],
-  ['Параметризовані запити', 'без SQL зі склеєних рядків'],
-  ['TLS із перевіркою', 'без незахищеного з\'єднання'],
-  ['Права на кожен запис', 'перевірка на сервері, і для експорту'],
-  ['Паролі як хеші', 'argon2 або bcrypt'],
-  ['Тестові дані', 'реальні не потрапляють у чат'],
-  ['Звіт із доказами', 'блок «Перевірка безпеки»']
+  ['Паролі не в коді', 'ключі лежать окремо, у .env'],
+  ['Обмежений доступ до бази', 'програма бачить лише свої таблиці'],
+  ['Захищені запити до бази', 'введене користувачем не ламає запит'],
+  ['Шифроване з\'єднання', 'дані до бази йдуть через TLS'],
+  ['Кожен бачить лише своє', 'права перевіряються для кожного запису'],
+  ['Паролі не прочитати', 'зберігаються лише як хеші'],
+  ['Лише вигадані дані', 'справжні не потрапляють у чат'],
+  ['Звіт про безпеку', 'ШІ показує, що перевірив']
 ];
+
+// ---------- if something was sent by mistake ----------
+const LEAK_STEPS = [
+  "<b>Зупиніться.</b> Не продовжуйте цей чат і не пересилайте його. Прохання «забудь це» не видаляє повідомлення.",
+  "<b>Змініть пароль, ключ чи токен,</b> якщо він потрапив у чат. Видалення чату не скасовує витоку.",
+  "<b>Видаліть чат</b> або сесію агента.",
+  "<b>Очистіть пам'ять ШІ.</b> Видалення чату її не чистить.",
+  "<b>Перевірте.</b> У новому чаті запитайте: «Що ти про мене пам'ятаєш?»",
+  "<b>Перевірте файли проєкту,</b> якщо працював агент: він міг записати дані в <code>AGENTS.md</code> чи <code>CLAUDE.md</code>."
+];
+const LEAK_TOOLS = [
+  { id:'copilot-work', name:'Copilot', sub:'робочий',
+    chat:[{ lead:'Один чат:', path:['«…» біля чату', 'Delete'] },
+      { lead:'Уся історія одразу:', path:['My Account', 'Data and Privacy', 'Data options', 'Copilot activity history', 'Delete'], tail:'Стирає історію Copilot в усіх програмах.' }],
+    mem:[{ path:['«…» Settings and more', 'Chat settings', 'Personalization', 'Saved memories', 'Manage saved memories'], tail:'Біля запису натисніть Delete.' }],
+    links:[["Пам'ять", 'https://support.microsoft.com/en-us/microsoft-365-copilot/manage-copilot-memory-in-microsoft-365-copilot'], ['Історія', 'https://support.microsoft.com/en-us/privacy/delete-your-microsoft-365-copilot-activity-history']] },
+  { id:'copilot-personal', name:'Copilot', sub:'особистий',
+    chat:[{ lead:'Один чат:', path:['Chats', '«…» біля чату', 'Delete'] }],
+    mem:[{ path:['Settings', 'Personalization', 'Saved memories', 'Manage'], tail:'Біля запису натисніть Delete.' },
+      { lead:'Або напишіть Copilot: «Забудь …».' }],
+    links:[["Пам'ять і чати", 'https://support.microsoft.com/en-us/privacy/microsoft-copilot/privacy-controls']] },
+  { id:'chatgpt', name:'ChatGPT', sub:'чат',
+    chat:[{ lead:'Один чат:', path:['«…» біля чату', 'Delete'], tail:"Якщо з'явиться «Also delete files…», поставте галочку." }],
+    mem:[{ path:['Settings', 'Personalization', 'Memory'], tail:'Видаліть запис.' },
+      { lead:'Або напишіть ChatGPT: «Забудь …».' }],
+    links:[["Пам'ять", 'https://help.openai.com/en/articles/8590148-memory-faq'], ['Видалення чатів', 'https://help.openai.com/en/articles/8983778-how-are-files-vs-chats-retained']] },
+  { id:'codex', name:'Codex', sub:'агент',
+    chat:[{ lead:'У терміналі:', cmd:'codex delete <назва або ID сесії>' }],
+    mem:[{ lead:'Перевірте <code>AGENTS.md</code> у проєкті: агент міг дописати туди дані.' }],
+    links:[['Команди Codex', 'https://learn.chatgpt.com/docs/developer-commands?surface=cli']] },
+  { id:'claude', name:'Claude', sub:'чат',
+    chat:[{ lead:'Один чат:', path:['«⋮» біля чату', 'Delete'] },
+      { lead:'На телефоні:', path:['утримуйте чат', 'Delete'] }],
+    mem:[{ path:['Settings', 'Your Claude', "Open біля пам'яті Claude"], tail:'Оберіть тему й натисніть Delete.' },
+      { lead:'У старому вигляді налаштувань:', path:['Settings', 'Memory'] }],
+    links:[["Пам'ять", 'https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context'], ['Видалення чатів', 'https://support.claude.com/en/articles/8230524-delete-or-rename-a-conversation']] },
+  { id:'claudecode', name:'Claude Code', sub:'агент',
+    chat:[{ lead:'У терміналі:', cmd:'claude purge <шлях до проєкту>', tail:"Видаляє з комп'ютера історію сесій і пам'ять цього проєкту. У старих версіях: <code>claude project purge</code>." }],
+    mem:[{ lead:'Входить у <code>claude purge</code>. Також перевірте <code>CLAUDE.md</code>.' }],
+    links:[["Дані на комп'ютері", 'https://code.claude.com/docs/en/claude-directory']] },
+  { id:'antigravity', name:'Antigravity', sub:'агент',
+    chat:[{ lead:'Видаліть розмову зі списку розмов.' },
+      { lead:'У CLI:', path:['/resume', 'виділіть розмову', 'F4'] }],
+    mem:[{ lead:'Перевірте знання (knowledge items) у папці Antigravity всередині <code>~/.gemini/</code> і файли <code>AGENTS.md</code>, <code>GEMINI.md</code>.' }],
+    links:[['Видалення розмов', 'https://antigravity.google/docs/cli/commands/resume/'], ['Папка даних', 'https://antigravity.google/docs/settings/']] }
+];
+const LEAK_FROM_TOOL = { copilot:'copilot-work' };
+const LEAK_NOTES = [
+  ['Копія ще якийсь час на сервері', 'ChatGPT і Claude остаточно видаляють чат зазвичай протягом 30 днів. Тому розкриті паролі й ключі змінюйте в будь-якому разі.'],
+  ['На цих даних ШІ не навчиться', 'Навчання в нас вимкнене, тож вони не потраплять у нові версії моделі.'],
+  ["Агент зберігає історію на комп'ютері", 'Разом із вмістом файлів, які він відкривав, наприклад <code>.env</code>. Видаляйте сесію, навіть якщо самі нічого не вставляли.'],
+  ['Тимчасовий чат не лишає слідів', "В історії й пам'яті: Temporary Chat у ChatGPT, інкогніто в Claude, тимчасовий чат у Copilot. Але повідомлення все одно йдуть на сервер."]
+];
+let leakSel = 'copilot-work';
+
+// ---------- glossary ----------
+const GLOSSARY = [
+  ['База даних', 'Місце, де програма зберігає записи: людей, майно, документи.'],
+  ['Журнал дій', 'Запис того, хто, коли і що змінив у програмі.'],
+  ['Залежності', 'Готові бібліотеки чужого коду, на яких побудована програма.'],
+  ['Змінні середовища', 'Налаштування, які програма отримує від системи під час запуску, а не з коду. Через них передають секрети.'],
+  ['Коміт', 'Збережена порція змін у репозиторії.'],
+  ['Навчання моделі', 'Компанія бере розмови користувачів, щоб тренувати нові версії ШІ. Для робочих задач його вимикають.'],
+  ["Пам'ять ШІ", 'Нотатки про вас і ваші задачі, які ШІ зберігає між чатами.'],
+  ['Параметризований запит', 'Безпечний спосіб передати в базу те, що ввів користувач, щоб ці дані не змінили сам запит.'],
+  ['Режим налагодження (debug)', 'Режим для розробника, у якому програма показує технічні подробиці помилок. У робочій версії його вимикають.'],
+  ['Репозиторій, git', 'Папка проєкту разом з історією всіх змін коду. Часто зберігається на GitHub.'],
+  ['Секрет', 'Пароль, ключ доступу (API-ключ), токен чи рядок підключення до бази. Усе, що відкриває доступ до системи.'],
+  ['Сховище секретів', 'Окремий захищений сервіс для паролів і ключів, наприклад Azure Key Vault.'],
+  ['Тестова база', 'Окрема база з вигаданими записами, на якій перевіряють програму.'],
+  ['Хеш пароля', 'Незворотне перетворення пароля: за хешем можна перевірити пароль, але не можна його прочитати.'],
+  ['ШІ-агент', "ШІ, який сам відкриває файли, пише код і виконує команди на вашому комп'ютері: Codex, Claude Code, Antigravity."],
+  ['ШІ-чат', 'ШІ у вікні браузера чи застосунку: ви ставите питання, а код переносите самі.'],
+  ['<code>.env</code>', 'Файл у папці проєкту, де програма тримає секрети. Його не надсилають ні ШІ, ні людям.'],
+  ['ORM', 'Бібліотека, через яку програма працює з базою без ручного написання запитів.'],
+  ['TLS', "Шифрування з'єднання між програмою і базою, щоб дані не перехопили дорогою."]
+];
+const glossHtml = () => `<h3 id="sec-gloss"><b>Аа</b>Словничок</h3><p>Слова з інструкції та чекліста простими словами.</p><dl class="gloss">${GLOSSARY.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>`;
 
 // ---------- checklist data ----------
 const CK_KEY = 'dsst-ai-checklist-v1';
@@ -747,10 +889,11 @@ function fillInstr(){
   $$('[data-instr]').forEach(el => { el.innerHTML = instrText ? mdHighlight(instrText) : esc(loading); });
   const md = $('#md-body');
   if (md) {
-    md.innerHTML = instrText ? mdToHtml(instrText) : `<p>${esc(loading)}</p>`;
+    md.innerHTML = instrText ? mdToHtml(instrText) + glossHtml() : `<p>${esc(loading)}</p>`;
     const toc = $('#toc-list');
     if (toc && instrText) toc.innerHTML = mdSections(instrText).map(s =>
-      `<li><a href="#text" data-toc="${s.id}"><b>${s.num}</b><span>${esc(s.title)}</span></a></li>`).join('');
+      `<li><a href="#text" data-toc="${s.id}"><b>${s.num}</b><span>${esc(s.title)}</span></a></li>`).join('')
+      + `<li><a href="#text" data-toc="sec-gloss"><b>Аа</b><span>Словничок</span></a></li>`;
     tocSpy();
   }
 }
@@ -843,6 +986,7 @@ function buildNav(){
     <div class="nav-group">
       <div class="nav-title">Правила</div>
       ${link('send', '#send', ICON.send, 'Що можна надсилати')}
+      ${link('leak', '#leak', ICON.eraser, 'Якщо надіслали зайве')}
       ${link('check', '#checklist', ICON.check, 'Чекліст допуску', '<span class="nav-badge" id="nav-badge"></span>')}
       ${link('text', '#text', ICON.text, 'Повний текст')}
     </div>
@@ -881,22 +1025,24 @@ function viewHome(){
       <div>
         <div class="eyebrow">ДССТ · безпека ШІ-розробки</div>
         <h1 tabindex="-1">Безпечна розробка&nbsp;<span>з&nbsp;ШІ</span></h1>
-        <p data-deg="4 hide">Інструкція з безпеки, яка допомагає ШІ не залишати ключі в коді, не відкривати базу назовні й не просити реальні дані. Працює в чаті й в агентах.</p>
+        <p data-deg="4 hide">Усе, що ви пишете ШІ, потрапляє на сервери компанії, яка його створила. Тому працюйте лише в дозволених сервісах, не надсилайте справжніх даних і на початку роботи давайте ШІ нашу інструкцію.</p>
         <ol class="hh-steps" data-deg="2 hide">
-          <li style="--i:0"><b>1</b>Оберіть інструмент</li>
-          <li style="--i:1"><b>2</b>Візьміть інструкцію</li>
-          <li style="--i:2"><b>3</b>Пройдіть чекліст</li>
+          <li style="--i:0"><b>1</b>Підготуйте акаунт</li>
+          <li style="--i:1"><b>2</b>Дайте ШІ інструкцію</li>
+          <li style="--i:2"><b>3</b>Перевіряйте, що надсилаєте</li>
+          <li style="--i:3"><b>4</b>Пройдіть чекліст</li>
         </ol>
       </div>
       <svg class="home-mark" viewBox="0 0 1079 1003" role="img" aria-label="Емблема ДССТ"><use href="#emblem"/></svg>
     </section>
     <section class="card home-tools rise" style="--i:1">
-      <div class="ht-head"><h2>Чим ви користуєтеся?</h2><span>Платний акаунт, навчання на ваших даних вимкнено</span></div>
+      <div class="ht-head"><h2>Чим ви користуєтеся?</h2><span>Потрібен платний або робочий акаунт із вимкненим навчанням</span></div>
       <div class="tiles" data-deg="1 nohint;5 short">${TOOLS.map(tile).join('')}</div>
     </section>
-    <div class="row2 rise" style="--i:2" data-deg="3 compact">
+    <div class="row2 three rise" style="--i:2" data-deg="3 compact">
       <a class="link-card" href="#send"><span class="n">!</span><span><b>Що можна надсилати в ШІ</b><span>Що можна й чого не можна вставляти в чат</span></span>${ICON.arrow}</a>
-      <a class="link-card" href="#checklist"><span class="n">✓</span><span><b>Чекліст перед запуском</b><span>Перевірте себе перед підключенням реальних даних</span></span>${ICON.arrow}</a>
+      <a class="link-card" href="#leak"><span class="n">${ICON.eraser}</span><span><b>Якщо надіслали зайве</b><span>Як видалити чат і очистити пам'ять ШІ</span></span>${ICON.arrow}</a>
+      <a class="link-card" href="#checklist"><span class="n">✓</span><span><b>Чекліст перед запуском</b><span>Перевірте себе перед підключенням справжніх даних</span></span>${ICON.arrow}</a>
     </div>
   </div>`;
 }
@@ -904,12 +1050,15 @@ function viewHome(){
 function viewTool(t){
   const file = t.group === 'chat' ? CHAT_FILE : 'AGENTS.md';
   return `<div class="pg tool">
-    <div class="vh rise" style="--i:0"><div class="eyebrow" data-deg="7 hide">${t.group === 'chat' ? 'Чат у браузері' : 'Агент для коду'}</div><h1 tabindex="-1">${t.name}</h1></div>
+    <div class="vh-row rise" style="--i:0">
+      <div class="vh"><div class="eyebrow" data-deg="7 hide">${t.group === 'chat' ? 'Чат у браузері' : 'Агент для коду'}</div><h1 tabindex="-1">${t.name}</h1></div>
+      <a class="pill-link" href="#leak/${LEAK_FROM_TOOL[t.id] || t.id}">${ICON.eraser}<span>Надіслали зайве?</span></a>
+    </div>
     <div class="tool-body">
       <div class="tool-left">
         <section class="card steps-card rise" style="--i:1" data-deg="8 small">
-          <div class="cond-box" data-deg="5 compact">${ICON.warn}<span><b>Умова</b>${t.condFull}</span></div>
-          <h2>Як підключити</h2>
+          <div class="cond-box" data-deg="5 compact">${ICON.warn}<span><b>Який акаунт потрібен</b>${t.condFull}</span></div>
+          <h2>Як дати ШІ інструкцію</h2>
           <ol class="how">${t.steps.map((s, i) => `<li style="--i:${i}"><span>${s}</span></li>`).join('')}</ol>
           <p class="tip" data-deg="6 hide"><span>${t.tip}</span></p>
         </section>
@@ -931,17 +1080,17 @@ function viewTool(t){
 }
 
 function viewSend(){
-  const yes = ['опис задачі', 'структуру таблиць без даних', 'вигадані приклади', 'код без ключів', 'текст помилки з вирізаними паролями й адресами'];
-  const no = ['реальні записи й вивантаження', 'скриншоти з даними', 'файли бази й резервні копії', '<code>.env</code> і файли з ключами', 'паролі, токени й рядки підключення'];
+  const yes = ['опис задачі своїми словами', 'назви таблиць і полів без самих записів', 'вигадані приклади', 'код без паролів і ключів', 'текст помилки без паролів, адрес та імен'];
+  const no = ['справжні записи: ПІБ, телефони, адреси, номери документів', 'вивантаження, таблиці й скріншоти з даними', 'файли бази й файл <code>.env</code>', 'паролі, ключі, токени, рядки підключення', 'службові документи'];
   const list = (arr, icon) => arr.map((x, i) => `<li style="--i:${i}"><span class="mk">${icon}</span><span>${x}</span></li>`).join('');
   return `<div class="pg send">
     <div class="vh rise" style="--i:0"><div class="eyebrow">Правила</div><h1 tabindex="-1">Що можна надсилати в ШІ</h1>
-      <p data-deg="4 hide">Це правило для вас: попередження від ШІ приходить уже після того, як дані надіслано.</p></div>
+      <p data-deg="4 hide">Перевіряйте кожне повідомлення до того, як натиснути «Надіслати». ШІ може попередити про небезпечні дані, але лише тоді, коли вони вже в нього.</p></div>
     <div class="cards2" data-deg="2 tight;7 tighter">
       <section class="card yes rise" style="--i:1">
         <h2 class="ttl"><span class="badge">${ICON.tick.replace('currentColor', '#165C39')}</span>Можна</h2>
         <ul class="rule-list">${list(yes, ICON.tick)}</ul>
-        <div class="example" data-deg="1 hide"><span class="lbl">Так можна</span>«Таблиця „майно“ має поля: id, назва, кількість, підрозділ. Напиши запит із параметрами, який рахує кількість за підрозділами.»</div>
+        <div class="example" data-deg="1 hide"><span class="lbl">Так можна</span>«Таблиця „майно“ має поля: id, назва, кількість, підрозділ. Вигаданий запис: 1, „Ноутбук“, 3, „Підрозділ А“. Напиши запит, який рахує кількість за підрозділами.»</div>
       </section>
       <section class="card no rise" style="--i:2">
         <h2 class="ttl"><span class="badge">${ICON.cross.replace('currentColor', '#8E2019')}</span>Не можна</h2>
@@ -957,8 +1106,53 @@ function viewSend(){
         <div><b>Не використовуйте</b>Безкоштовні акаунти, акаунти з увімкненим навчанням, Cursor</div>
       </div>
     </section>
-    <div class="note rise" style="--i:4" data-deg="6 compact">${ICON.warn.replace('#B84E00', '#FF7A1A')}<div>Список «Не можна» діє і в дозволених сервісах. <b>Навіть коли програма вже працює з реальними даними, вставляти їх у ШІ-чат не можна.</b></div></div>
+    <div class="note rise" style="--i:4" data-deg="6 compact">${ICON.warn.replace('#B84E00', '#FF7A1A')}<div>Список «Не можна» діє і в дозволених сервісах. <b>Навіть коли програма вже працює зі справжніми даними, вставляти їх у ШІ не можна.</b> <a href="#leak">Надіслали зайве?</a></div></div>
   </div>`;
+}
+
+function lkLine(l){
+  const path = l.path ? `<span class="crumbs">${l.path.map(x => `<span class="crumb">${x}</span>`).join('<i aria-hidden="true">›</i>')}</span>` : '';
+  const cmd = l.cmd ? `<code class="lk-cmd">${esc(l.cmd)}</code>` : '';
+  return `<p class="lk-line">${[l.lead, path, cmd, l.tail].filter(Boolean).join(' ')}</p>`;
+}
+function lkPanel(t){
+  return `<div class="lk-block"><span class="lk-ic">${ICON.trash}</span><div><h3>Видалити чат або сесію</h3>${t.chat.map(lkLine).join('')}</div></div>
+    <div class="lk-block"><span class="lk-ic">${ICON.eraser}</span><div><h3>Очистити пам'ять</h3>${t.mem.map(lkLine).join('')}</div></div>
+    <p class="lk-links"><span>Довідка ${t.name}:</span>${t.links.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${n}${ICON.ext}</a>`).join('')}</p>`;
+}
+function viewLeak(){
+  const sel = LEAK_TOOLS.find(x => x.id === leakSel) || LEAK_TOOLS[0];
+  const tab = (x, i) => `<button type="button" class="lk-tab" role="tab" id="lk-tab-${x.id}" data-lk="${x.id}" aria-selected="${x.id === sel.id}" aria-controls="lk-panel-${x.id}" tabindex="${x.id === sel.id ? 0 : -1}" style="--i:${i}">${x.name}<small>${x.sub}</small></button>`;
+  return `<div class="pg leak">
+    <div class="vh rise" style="--i:0"><div class="eyebrow" data-deg="7 hide">Правила</div><h1 tabindex="-1">Якщо випадково надіслали зайве</h1>
+      <p data-deg="2 hide">Видалити одне повідомлення замало: дані вже на сервері компанії, а ШІ міг занести їх у свою пам'ять. Пам'ять ШІ — це нотатки про вас і ваші задачі, які він використовує в нових чатах.</p></div>
+    <div class="leak-body">
+      <section class="card leak-steps rise" style="--i:1" data-deg="3 small">
+        <h2>Дійте в такому порядку</h2>
+        <ol class="how">${LEAK_STEPS.map((x, i) => `<li style="--i:${i}"><span>${x}</span></li>`).join('')}</ol>
+      </section>
+      <section class="card leak-where rise" style="--i:2">
+        <div class="ht-head"><h2>Де видалити чат і пам'ять</h2><span data-deg="6 hide">Оберіть сервіс</span></div>
+        <div class="lk-tabs" role="tablist" aria-label="Сервіс" data-deg="4 compact">${LEAK_TOOLS.map(tab).join('')}</div>
+        <div class="lk-panels" data-deg="5 tight">${LEAK_TOOLS.map(x => `<div class="lk-panel${x.id === sel.id ? ' on' : ''}" id="lk-panel-${x.id}" role="tabpanel" aria-labelledby="lk-tab-${x.id}">${lkPanel(x)}</div>`).join('')}</div>
+      </section>
+    </div>
+    <section class="lk-notes rise" style="--i:3" aria-label="Що ще варто знати" data-deg="1 compact;8 hide">${LEAK_NOTES.map(([b, x]) => `<div><b>${b}</b><span>${x}</span></div>`).join('')}</section>
+  </div>`;
+}
+function setLeak(id, focusTab){
+  const next = LEAK_TOOLS.find(x => x.id === id);
+  if (!next) return;
+  const from = LEAK_TOOLS.findIndex(x => x.id === leakSel), to = LEAK_TOOLS.indexOf(next);
+  leakSel = id;
+  $$('.lk-tab', view).forEach(b => { const on = b.dataset.lk === id; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; if (on && focusTab) b.focus(); });
+  $$('.lk-panel', view).forEach(el => {
+    const on = el.id === 'lk-panel-' + id;
+    el.classList.toggle('on', on);
+    el.classList.remove('swap-fwd', 'swap-back');
+    if (on && to !== from && !reduceMotion.matches) { void el.offsetWidth; el.classList.add(to > from ? 'swap-fwd' : 'swap-back'); }
+  });
+  try { history.replaceState(null, '', '#leak/' + id); } catch (e) {}
 }
 
 function viewCheck(){
@@ -1239,7 +1433,7 @@ function viewText(){
   return `<div class="pg fixed textv">
     <div class="vh-row rise" style="--i:0">
       <div class="vh"><div class="eyebrow">Інструкція</div><h1 tabindex="-1">Повний текст інструкції</h1>
-        <p>Той самий текст для всіх інструментів, різниться лише те, куди його покласти.</p></div>
+        <p>Той самий текст для всіх інструментів, різниться лише те, куди його покласти. Незнайомі слова пояснено в «Словничку» наприкінці.</p></div>
       <div class="text-actions">
         <button type="button" class="btn primary" data-copy>${ICON.copy}<span class="bt"><span class="bt-main">Скопіювати</span></span></button>
         <a class="btn" href="AGENTS.md" download="AGENTS.md">${ICON.dl}<span class="bt">Завантажити AGENTS.md</span></a>
@@ -1261,6 +1455,7 @@ view.addEventListener('click', e => {
   const go = t.closest('[data-go]'); if (go) { goStep(ckStep + +go.dataset.go); return; }
   const toc = t.closest('[data-toc]');
   if (toc) { e.preventDefault(); const h = document.getElementById(toc.dataset.toc), md = $('#md-body'); if (h && md) { tocPinned = h.id; md.scrollTo({ top: md.scrollTop + headTop(h, md) - 12, behavior: reduceMotion.matches ? 'auto' : 'smooth' }); tocSpy(); } return; }
+  const lk = t.closest('[data-lk]'); if (lk) { setLeak(lk.dataset.lk); return; }
   const pdfBtn = t.closest('#ck-pdf'); if (pdfBtn) { if (!pdfBtn.disabled) ckPdf(pdfBtn); return; }
   const clr = t.closest('#ck-clear');
   if (clr) {
@@ -1287,6 +1482,18 @@ view.addEventListener('change', e => {
   ckSave(); ckRefresh();
 });
 view.addEventListener('scroll', e => { if (e.target.id === 'md-body') tocSpy(); }, true);
+view.addEventListener('keydown', e => {
+  const tab = e.target.closest && e.target.closest('.lk-tab');
+  if (!tab) return;
+  const ids = LEAK_TOOLS.map(x => x.id);
+  let i = ids.indexOf(tab.dataset.lk);
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') i = (i + 1) % ids.length;
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') i = (i - 1 + ids.length) % ids.length;
+  else if (e.key === 'Home') i = 0;
+  else if (e.key === 'End') i = ids.length - 1;
+  else return;
+  e.preventDefault(); setLeak(ids[i], true);
+});
 ['wheel', 'touchstart', 'keydown'].forEach(ev => view.addEventListener(ev, e => { if (e.target.closest && e.target.closest('#md-body')) tocPinned = null; }, { passive: true }));
 document.addEventListener('keydown', e => {
   if (current.view !== 'check' || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
@@ -1300,7 +1507,7 @@ function render(focus){
   const v = current.view;
   view.innerHTML = `<div class="vi">${
     v === 'tool' ? viewTool(TOOLS.find(x => x.id === current.tool))
-    : v === 'send' ? viewSend() : v === 'check' ? viewCheck() : v === 'text' ? viewText() : viewHome()}</div>`;
+    : v === 'send' ? viewSend() : v === 'leak' ? viewLeak() : v === 'check' ? viewCheck() : v === 'text' ? viewText() : viewHome()}</div>`;
   view.scrollTop = 0;
   updateNav(false);
   fillInstr();
@@ -1312,10 +1519,11 @@ function route(focus){
   const h = decodeURIComponent(location.hash.slice(1));
   if (TOOLS.some(x => x.id === h)) current = { view: 'tool', tool: h };
   else if (h === 'send') current = { view: 'send' };
+  else if (h === 'leak' || h.startsWith('leak/')) { current = { view: 'leak' }; const id = h.slice(5); if (LEAK_TOOLS.some(x => x.id === id)) leakSel = id; }
   else if (h === 'checklist' || h === 'h-launch') current = { view: 'check' };
   else if (h === 'text') current = { view: 'text' };
   else current = { view: 'home' };
-  document.title = (current.view === 'tool' ? TOOLS.find(x => x.id === current.tool).name + ' — ' : '') + 'Безпечна розробка з ШІ — ДССТ';
+  document.title = (current.view === 'tool' ? TOOLS.find(x => x.id === current.tool).name + ' — ' : current.view === 'leak' ? 'Якщо надіслали зайве — ' : '') + 'Безпечна розробка з ШІ — ДССТ';
   render(focus);
 }
 
