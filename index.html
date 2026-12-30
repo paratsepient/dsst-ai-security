@@ -303,6 +303,13 @@ ol.how li::before{content:counter(s);width:30px;height:30px;border-radius:50%;ba
 .lk-tab[aria-selected="true"]{background:var(--graphite);border-color:var(--graphite);color:#fff;box-shadow:inset 0 -3px 0 var(--orange)}
 .lk-tab[aria-selected="true"] small{color:#C9CDD2}
 .lk-tabs.compact .lk-tab{min-height:40px;padding:4px 10px}
+.lk-select{display:none;align-items:center;gap:10px;margin-bottom:12px;font-size:14px;font-weight:600;color:var(--ink2)}
+.lk-select select{flex:1;min-width:0;font:inherit;font-size:15px;font-weight:600;color:var(--ink);min-height:44px;padding:6px 38px 6px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23B84E00' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center;appearance:none;-webkit-appearance:none;cursor:pointer;transition:border-color .2s}
+.lk-select select:hover{border-color:#A9A79F}
+.lk-select select:focus-visible{outline:none;border-color:var(--graphite);box-shadow:0 0 0 3px rgba(255,122,26,.45)}
+.leak-where.short .lk-tabs{display:none}
+.leak-where.short .lk-select{display:flex}
+.lk-panels.tighter .lk-links{display:none}
 .lk-panels{flex:1;display:grid;min-height:0}
 .lk-panel{grid-area:1/1;display:flex;flex-direction:column;gap:clamp(8px,1.3vh,12px);min-height:0}
 .lk-panel:not(.on){visibility:hidden}
@@ -499,6 +506,10 @@ ol.how li::before{content:counter(s);width:30px;height:30px;border-radius:50%;ba
   .ck-item{grid-template-columns:1fr}
   .lk-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
   .lk-notes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .home-mark{height:clamp(80px,14vh,170px)}
+  .row2.three .link-card{gap:10px;padding:10px 12px}
+  .row2.three .link-card > svg{display:none}
+  .row2.three .link-card b{font-size:15px;line-height:1.3}
 }
 
 /* ---------- phones and small windows: normal page flow ---------- */
@@ -1131,10 +1142,11 @@ function viewLeak(){
         <h2>Дійте в такому порядку</h2>
         <ol class="how">${LEAK_STEPS.map((x, i) => `<li style="--i:${i}"><span>${x}</span></li>`).join('')}</ol>
       </section>
-      <section class="card leak-where rise" style="--i:2">
+      <section class="card leak-where rise" style="--i:2" data-deg="9 short">
         <div class="ht-head"><h2>Де видалити чат і пам'ять</h2><span data-deg="6 hide">Оберіть сервіс</span></div>
         <div class="lk-tabs" role="tablist" aria-label="Сервіс" data-deg="4 compact">${LEAK_TOOLS.map(tab).join('')}</div>
-        <div class="lk-panels" data-deg="5 tight">${LEAK_TOOLS.map(x => `<div class="lk-panel${x.id === sel.id ? ' on' : ''}" id="lk-panel-${x.id}" role="tabpanel" aria-labelledby="lk-tab-${x.id}">${lkPanel(x)}</div>`).join('')}</div>
+        <label class="lk-select"><span>Сервіс</span><select data-lksel>${LEAK_TOOLS.map(x => `<option value="${x.id}"${x.id === sel.id ? ' selected' : ''}>${x.name} · ${x.sub}</option>`).join('')}</select></label>
+        <div class="lk-panels" data-deg="5 tight;10 tighter">${LEAK_TOOLS.map(x => `<div class="lk-panel${x.id === sel.id ? ' on' : ''}" id="lk-panel-${x.id}" role="tabpanel" aria-labelledby="lk-tab-${x.id}">${lkPanel(x)}</div>`).join('')}</div>
       </section>
     </div>
     <section class="lk-notes rise" style="--i:3" aria-label="Що ще варто знати" data-deg="1 compact;8 hide">${LEAK_NOTES.map(([b, x]) => `<div><b>${b}</b><span>${x}</span></div>`).join('')}</section>
@@ -1152,6 +1164,7 @@ function setLeak(id, focusTab){
     el.classList.remove('swap-fwd', 'swap-back');
     if (on && to !== from && !reduceMotion.matches) { void el.offsetWidth; el.classList.add(to > from ? 'swap-fwd' : 'swap-back'); }
   });
+  const dd = $('[data-lksel]', view); if (dd) dd.value = id;
   try { history.replaceState(null, '', '#leak/' + id); } catch (e) {}
 }
 
@@ -1476,6 +1489,7 @@ view.addEventListener('input', e => {
 });
 view.addEventListener('change', e => {
   const el = e.target;
+  if (el.dataset.lksel !== undefined) { setLeak(el.value); return; }
   if (el.dataset.i !== undefined) ck.s[+el.dataset.i] = el.value;
   else if (el.dataset.x !== undefined) ck.x[+el.dataset.x] = el.checked;
   else return;
